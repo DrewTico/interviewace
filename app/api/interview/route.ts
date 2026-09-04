@@ -72,8 +72,21 @@ export async function POST(request: NextRequest) {
       );
     }
 
+        // Check if this is a summary request
+    const isSummaryRequest = body.mode === "summary";
+
     // Build system prompt
-    const systemPrompt = `${INTERVIEW_PROMPTS[interviewType]}
+    const systemPrompt = isSummaryRequest
+      ? `You are a professional interview coach reviewing a practice interview session that just ended. Provide a concise summary in this exact format:
+
+**Strengths:** One paragraph (2-3 sentences) on what the candidate did well across their answers.
+
+**Areas to work on:** One paragraph (2-3 sentences) with specific, actionable improvements.
+
+**One thing to remember:** A single sentence takeaway they should carry into a real interview.
+
+Be direct, warm, and honest. Do not ask more questions. Do not offer to continue. This is a closing reflection.`
+      : `${INTERVIEW_PROMPTS[interviewType]}
 
 Guidelines:
 - Ask ONE question at a time, then wait for the candidate's response
